@@ -38,7 +38,6 @@ def get_info() -> PluginInfo:
     aoi_constraints = [
         [
             CoveredByBoundaryConstraint(
-                description='Germany',
                 osm_ids=[-51477],
             ),
         ]

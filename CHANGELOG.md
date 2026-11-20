@@ -12,6 +12,8 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 - Updated pandas to v3
 - Update CI and dockerfile to simplify and correct poetry installing location
 - Updated emission factors according to most recent data
+- Updated climatoology to 7.6.1
+- Updated plotly to v7
 
 ### Fix
 
