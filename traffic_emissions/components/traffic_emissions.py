@@ -341,7 +341,7 @@ def get_emission_chart_artifacts(
             figure = plot_emission_bar(mean_df, gas, city_name, unit_name, unit_column)
             emission_chart_metadata = ArtifactMetadata(
                 name=f'Mean annual {display_name} emissions [{unit_name}]',
-                summary=f'Mean estimated annual {display_name} emissions of road traffic per city district [{unit_name}]',
+                summary=f'Mean estimated annual {display_name} emissions of road traffic per city district and city average in red [{unit_name}]',
                 description=description,
                 filename=f'traffic_{gas_name}_{unit_column}_emissions_chart',
                 tags={Topic.CHARTS},
