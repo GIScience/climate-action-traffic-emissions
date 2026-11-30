@@ -27,22 +27,19 @@ def traffic_volume(aoi: shapely.MultiPolygon, pop_raster_url: str, ohsome: Ohsom
     :return: GeoDataFrame with following columns: geometry, highway, lanes, maxspeed, mean_dtv
     """
     log.info('Calculating average daily traffic volume')
-    road_gdf, _ = get_roads(aoi, ohsome)
+    road_gdf = get_roads(aoi, ohsome)
     road_gdf = get_road_populations(roads=road_gdf, pop_raster_url=pop_raster_url)
     road_gdf = predict_traffic_volume(road_gdf)
     return road_gdf
 
 
-def get_roads(
-    aoi_poly: shapely.MultiPolygon, client: OhsomeClient, target_timestamp=None
-) -> tuple[gpd.GeoDataFrame, float]:
+def get_roads(aoi_poly: shapely.MultiPolygon, client: OhsomeClient, target_timestamp=None) -> gpd.GeoDataFrame:
     """
     Downloads and prepares OSM road network in the given AOI.
 
     :param client: ohsome client
     :param aoi_poly: Polygon of AOI (EPSG: 4326)
     :return: gdf_road: GeoDataFrame of OSM road network with highway, lanes, and maxspeed attributes
-    :return: length_total: Length of the road network in the AOI in meters
     """
     log.info('Getting roads from ohsome')
     highway_tags = [
@@ -75,8 +72,7 @@ def get_roads(
     lanes = pd.to_numeric(gdf_road['lanes'], errors='coerce')
     gdf_road['lanes'] = lanes.where((lanes % 1 == 0) & (lanes.between(0, 255))).astype('Int8')
     gdf_road = gdf_road.to_crs(gdf_road.estimate_utm_crs())
-    length_total = client.features_stats(aoi=aoi_poly, osm_filter=ohsome_filter, measure='length')
-    return gdf_road, length_total
+    return gdf_road
 
 
 def get_road_populations(roads: gpd.GeoDataFrame, pop_raster_url: str) -> gpd.GeoDataFrame:

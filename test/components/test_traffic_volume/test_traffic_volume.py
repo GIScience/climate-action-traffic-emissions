@@ -34,12 +34,11 @@ def test_get_roads(ohsome_client, test_aoi):
     expected_road_gdf = gpd.GeoDataFrame(expected_df, geometry='geom', crs=32643)
 
     test_time = '2025-10-01T12:00:00Z'
-    road_gdf, total_length = get_roads(test_aoi, ohsome_client, target_timestamp=test_time)
+    road_gdf = get_roads(test_aoi, ohsome_client, target_timestamp=test_time)
 
     road_gdf['osm_id'] = road_gdf['osm_id'].astype(str)  # ohsome v2 returns an int
 
     gpd.testing.assert_geodataframe_equal(road_gdf, expected_road_gdf, check_dtype=False)
-    assert int(total_length) == 83
 
 
 def test_get_pop(default_aoi):
