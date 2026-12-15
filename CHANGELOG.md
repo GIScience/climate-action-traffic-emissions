@@ -23,6 +23,9 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 
 - ohsome v1 support
 
+### Added
+- Artifact sources ([#78](https://gitlab.heigit.org/climate-action/plugins/traffic-emissions/-/work_items/78))
+
 ## [1.1.4](https://gitlab.heigit.org/climate-action/plugins/traffic-emissions/-/releases/1.1.4) - 2026-10-05
 
 ### Changed

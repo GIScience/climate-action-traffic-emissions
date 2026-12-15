@@ -303,6 +303,7 @@ def build_traffic_emissions_artifact(
         filename=f'traffic_{gas_name}_emissions',
         summary=f'Estimated {display_name} emissions of road traffic [t per road-km per year]',
         description=Path(description_path).read_text(),
+        sources={'tay2023urban', 'jiang2009street'},
     )
 
     return create_vector_artifact(

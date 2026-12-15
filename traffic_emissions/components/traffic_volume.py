@@ -141,6 +141,7 @@ def build_traffic_volume_artifact(road_gdf: gpd.GeoDataFrame, resources: Computa
         filename='traffic_volume',
         summary='Estimated average number of vehicles traveling on each road segment per day',
         description=Path('resources/artifact_descriptions/traffic_volume_description.md').read_text(),
+        sources={'tay2023urban', 'jiang2009street'},
     )
 
     return create_vector_artifact(
