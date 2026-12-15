@@ -68,7 +68,7 @@ def get_colors_legend(color_series: pd.Series) -> tuple[list[Color], ContinuousL
 
 
 def calculate_pop_in_buffer(roads: gpd.GeoSeries, pop_raster: np.ndarray, pop_transform: Affine) -> list[float]:
-    stats_10km = gen_zonal_stats(roads, pop_raster, affine=pop_transform, stats=['mean'], all_touched=True)
+    stats_10km = gen_zonal_stats(roads, pop_raster, affine=pop_transform, stats=['mean'], all_touched=True, nodata=-999)
     result = [s['mean'] for s in tqdm.tqdm(stats_10km, total=len(roads))]
     return result
 
