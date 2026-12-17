@@ -18,6 +18,7 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 ### Fix
 
 - Use CoveredByGeomConstraint to limit the computations to the boundaries of Germany ([#67](https://gitlab.heigit.org/climate-action/plugins/traffic-emissions/-/work_items/67))
+- Fix CI to use buildah instead of k8s
 
 ### Removed
 

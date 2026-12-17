@@ -1,6 +1,7 @@
 .env
 .env.base
 .idea/
+.gitlab-ci-local/
 __pycache__/
 .pytest_cache/
 .coverage
